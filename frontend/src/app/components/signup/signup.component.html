@@ -1,96 +1,115 @@
 <div class="row">
   <div class="col-md-6 mx-auto">
-    <div class="card">
-      <div class="card-body">
-        <h1 class="text-center pb-4 pt-3">
+
+    <div class="card shadow-lg border-0" style="border-radius: 15px;">
+      <div class="card-body p-5">
+
+        <h1 class="text-center pb-3">
           <span class="text-primary">
-            <i class="fa fa-lock"></i> User
-          </span> SignUp
+            <i class="fa fa-user-plus"></i>
+          </span>
+          <br>
+          <span style="font-size: 28px; font-weight: 600;">Create Your Account</span>
         </h1>
 
         <form #userForm="ngForm" (ngSubmit)="onSubmit(userForm)">
-          <div class="form-group">
+
+          <!-- Username -->
+          <div class="form-group mb-4">
+            <label class="small text-muted">Username</label>
             <input
               type="text"
               class="form-control"
               name="username"
-              placeholder="Username"
+              placeholder="Enter username"
               #username="ngModel"
               [ngClass]="{'is-invalid': username.errors && username.touched}"
               [(ngModel)]="user.username"
               minlength="2"
               required>
-            <div [hidden]="!username.errors?.required" class="invalid-feedback">
+            <div class="invalid-feedback" [hidden]="!username.errors?.required">
               Username required
             </div>
-            <div [hidden]="!username.errors?.minlength" class="invalid-feedback">
+            <div class="invalid-feedback" [hidden]="!username.errors?.minlength">
               Must be atleast 2 characters
             </div>
           </div>
 
-          <div class="form-group">
+          <!-- Password -->
+          <div class="form-group mb-4">
+            <label class="small text-muted">Password</label>
             <input
               type="password"
               class="form-control"
               name="password"
-              placeholder="Password"
+              placeholder="Enter password"
               #password="ngModel"
               [ngClass]="{'is-invalid': password.errors && password.touched}"
               [(ngModel)]="user.password"
               minlength="4"
               required>
-            <div [hidden]="!password.errors?.required" class="invalid-feedback">
+            <div class="invalid-feedback" [hidden]="!password.errors?.required">
               Password required
             </div>
-            <div [hidden]="!password.errors?.minlength" class="invalid-feedback">
-              Must be atleast 2 characters
+            <div class="invalid-feedback" [hidden]="!password.errors?.minlength">
+              Must be atleast 4 characters
             </div>
           </div>
 
-          <div class="form-group">
+          <!-- Email -->
+          <div class="form-group mb-4">
+            <label class="small text-muted">Email</label>
             <input
               type="email"
               class="form-control"
               name="email"
-              placeholder="Email"
+              placeholder="Enter email"
               #email="ngModel"
               [ngClass]="{'is-invalid': email.errors && email.touched}"
               [(ngModel)]="user.email"
               pattern="[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?"
               required>
-            <div [hidden]="!email.errors?.required" class="invalid-feedback">
+            <div class="invalid-feedback" [hidden]="!email.errors?.required">
               Email required
             </div>
-            <div [hidden]="!email.errors?.pattern" class="invalid-feedback">
-              Email is invalid
+            <div class="invalid-feedback" [hidden]="!email.errors?.pattern">
+              Invalid email format
             </div>
           </div>
 
-          <div class="form-group">
+          <!-- Mobile -->
+          <div class="form-group mb-4">
+            <label class="small text-muted">Mobile Number</label>
             <input
               type="text"
               class="form-control"
               name="mobile"
-              placeholder="Mobile Number"
+              placeholder="Enter mobile number"
               #mobile="ngModel"
               [ngClass]="{'is-invalid': mobile.errors && mobile.touched}"
               [(ngModel)]="user.mobile"
               minlength="10"
               maxlength="10"
               required>
-            <div [hidden]="!mobile.errors?.required" class="invalid-feedback">
+            <div class="invalid-feedback" [hidden]="!mobile.errors?.required">
               Mobile number required
             </div>
-            <div [hidden]="!mobile.errors?.minlength && !mobile.errors?.maxlength" class="invalid-feedback">
-              Invalid Mobile Number
+            <div class="invalid-feedback"
+                 [hidden]="!mobile.errors?.minlength && !mobile.errors?.maxlength">
+              Invalid mobile number
             </div>
           </div>
 
-          <input type="submit" value="Submit" class="btn btn-primary btn-block">
+          <!-- Submit -->
+          <input
+            type="submit"
+            value="Create Account"
+            class="btn btn-primary btn-block py-2"
+            style="font-size: 16px; border-radius: 30px;">
         </form>
+
       </div>
     </div>
+
   </div>
 </div>
-
-

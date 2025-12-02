@@ -1,37 +1,64 @@
-<hr>
-<a routerLink="/create-company" class="btn btn-primary">Add new Company</a>
-<br>
-<br>
+<div class="container py-3">
 
-<table *ngIf="companies?.length>0; else noCompanies" class="table table-striped">
-  <thead class="thead-inverse thead-dark">
-    <tr>
-      <th>Company Name</th>
-      <th>Stock Exchanges</th>
-      <th>Description</th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr *ngFor="let company of companies">
-      <td>{{ company.name }}</td>
-      <td>{{ company.stockExchangeNames }}</td>
-      <td>{{ company.description }}</td>
-      <td>
-        <a routerLink="edit-company/{{ company.id }}" class="btn btn-secondary btn-sm">
-          <i class="fa fa-pencil"></i> Edit
-        </a>
-      </td>
-      <td>
-        <button (click)="onDeleteClick(company.id)" class="btn btn-secondary btn-sm">
-          <i class="fa fa-trash"></i> Delete
-        </button>
-      </td>
-    </tr>
-  </tbody>
-</table>
+  <!-- Top Bar -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold m-0">Company List</h4>
+    <a routerLink="/create-company" class="btn btn-primary">
+      + Add New Company
+    </a>
+  </div>
 
-<ng-template #noCompanies>
-  <h5>There are no clients in the system.</h5>
-</ng-template>
+  <!-- Card Wrapper -->
+  <div class="card shadow-sm">
+    <div class="card-body p-0">
+
+      <!-- Table -->
+      <table *ngIf="companies?.length > 0; else noCompanies"
+             class="table table-hover table-striped m-0">
+
+        <thead class="table-dark">
+        <tr>
+          <th>Company Name</th>
+          <th>Stock Exchanges</th>
+          <th>Description</th>
+          <th class="text-center" style="width: 90px;">Edit</th>
+          <th class="text-center" style="width: 90px;">Delete</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr *ngFor="let company of companies">
+          <td class="align-middle">{{ company.name }}</td>
+          <td class="align-middle">{{ company.stockExchangeNames }}</td>
+          <td class="align-middle">{{ company.description }}</td>
+
+          <!-- Edit -->
+          <td class="text-center align-middle">
+            <a routerLink="edit-company/{{ company.id }}"
+               class="btn btn-outline-primary btn-sm">
+              <i class="fa fa-pencil"></i>
+            </a>
+          </td>
+
+          <!-- Delete -->
+          <td class="text-center align-middle">
+            <button (click)="onDeleteClick(company.id)"
+                    class="btn btn-outline-danger btn-sm">
+              <i class="fa fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+        </tbody>
+
+      </table>
+
+      <!-- No Companies -->
+      <ng-template #noCompanies>
+        <div class="p-4 text-center">
+          <h5 class="text-muted">No Companies Found.</h5>
+        </div>
+      </ng-template>
+
+    </div>
+  </div>
+</div>

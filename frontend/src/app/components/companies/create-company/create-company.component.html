@@ -1,174 +1,153 @@
-<div class="row">
-  <div class="col-md-6">
-    <a routerLink="/companies" class="btn btn-link">
-      <i class="fa fa-arrow-circle-o-left"></i> Back To List of Companies
-    </a>
-  </div>
-  <div class="col-md-6">
+<div class="container py-3">
 
-  </div>
-</div>
+  <a routerLink="/companies" class="text-decoration-none mb-3 d-inline-flex align-items-center">
+    <i class="fa fa-arrow-circle-o-left me-2"></i> Back To List of Companies
+  </a>
 
-<div class="card">
-  <div class="card-header">
-    Add Company
-  </div>
-  <div class="card-body">
-    <form #companyForm="ngForm" (ngSubmit)="onSubmit(companyForm)">
+  <div class="card shadow-sm mt-2">
+    <div class="card-header bg-primary text-white fw-bold">
+      Add Company
+    </div>
 
-      <div class="form-group">
-        <input
-          type="text"
-          class="form-control"
-          name="companyName"
-          #companyName="ngModel"
-          [ngClass]="{'is-invalid': companyName.errors && companyName.touched}"
-          [(ngModel)]="company.name"
-          placeholder="Company Name"
-          minlength="2"
-          required>
-        <div [hidden]="!companyName.errors?.required" class="invalid-feedback">
-          Company name required
-        </div>
-        <div [hidden]="!companyName.errors?.minlength" class="invalid-feedback">
-          Must be atleast 2 characters
-        </div>
-      </div>
+    <div class="card-body">
 
-      <div class="form-group">
-        <input
-          type="text"
-          class="form-control"
-          name="companyCode"
-          #companyCode="ngModel"
-          [ngClass]="{'is-invalid': companyCode.errors && companyCode.touched}"
-          [(ngModel)]="company.code"
-          placeholder="Company Code"
-          minlength="2"
-          required>
-        <div [hidden]="!companyCode.errors?.required" class="invalid-feedback">
-          Company Code required
-        </div>
-        <div [hidden]="!companyCode.errors?.minlength" class="invalid-feedback">
-          Must be atleast 2 characters
-        </div>
-      </div>
+      <form #companyForm="ngForm" (ngSubmit)="onSubmit(companyForm)" class="row g-3">
 
-      <div class="form-group">
-        <input
-          type="text"
-          class="form-control"
-          name="companyTurnover"
-          #companyTurnover="ngModel"
-          [ngClass]="{'is-invalid': companyTurnover.errors && companyTurnover.touched}"
-          [(ngModel)]="company.turnover"
-          placeholder="Company Turnover"
-          minlength="2"
-          required>
-        <div [hidden]="!companyTurnover.errors?.required" class="invalid-feedback">
-          Company Turnover required
+        <!-- Company Name -->
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Company Name</label>
+          <input
+            type="text"
+            class="form-control"
+            name="companyName"
+            #companyName="ngModel"
+            [(ngModel)]="company.name"
+            [ngClass]="{'is-invalid': companyName.errors && companyName.touched}"
+            placeholder="Enter company name"
+            minlength="2"
+            required>
+          <div class="invalid-feedback">Minimum 2 characters required</div>
         </div>
-        <div [hidden]="!companyTurnover.errors?.minlength" class="invalid-feedback">
-          Must be atleast 2 characters
-        </div>
-      </div>
 
-      <div class="form-group">
-        <input
-          type="text"
-          class="form-control"
-          name="companyCeo"
-          #companyCeo="ngModel"
-          [ngClass]="{'is-invalid': companyCeo.errors && companyCeo.touched}"
-          [(ngModel)]="company.ceo"
-          placeholder="Chief Executive Officer"
-          minlength="2"
-          required>
-        <div [hidden]="!companyCeo.errors?.required" class="invalid-feedback">
-          CEO of Company required
+        <!-- Company Code -->
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Company Code</label>
+          <input
+            type="text"
+            class="form-control"
+            name="companyCode"
+            #companyCode="ngModel"
+            [(ngModel)]="company.code"
+            [ngClass]="{'is-invalid': companyCode.errors && companyCode.touched}"
+            placeholder="Enter company code"
+            minlength="2"
+            required>
+          <div class="invalid-feedback">Minimum 2 characters required</div>
         </div>
-        <div [hidden]="!companyCeo.errors?.minlength" class="invalid-feedback">
-          Must be atleast 2 characters
-        </div>
-      </div>
 
-      <div class="form-group">
-        <input
-          type="text"
-          class="form-control"
-          name="boardOfDirectors"
-          #boardOfDirectors="ngModel"
-          [ngClass]="{'is-invalid': boardOfDirectors.errors && boardOfDirectors.touched}"
-          [(ngModel)]="company.boardOfDirectors"
-          placeholder="Board Of Directors (seperated by comma)"
-          minlength="2"
-          required>
-        <div [hidden]="!boardOfDirectors.errors?.required" class="invalid-feedback">
-          CEO of Company required
+        <!-- Turnover -->
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Turnover</label>
+          <input
+            type="text"
+            class="form-control"
+            name="companyTurnover"
+            #companyTurnover="ngModel"
+            [(ngModel)]="company.turnover"
+            [ngClass]="{'is-invalid': companyTurnover.errors && companyTurnover.touched}"
+            placeholder="Enter company turnover"
+            minlength="2"
+            required>
+          <div class="invalid-feedback">Minimum 2 characters required</div>
         </div>
-        <div [hidden]="!boardOfDirectors.errors?.minlength" class="invalid-feedback">
-          Must be atleast 2 characters
-        </div>
-      </div>
 
-      <div class="form-group">
-        <input
-          type="text"
-          class="form-control"
-          name="stockExchangeNames"
-          #stockExchangeNames="ngModel"
-          [ngClass]="{'is-invalid': stockExchangeNames.errors && stockExchangeNames.touched}"
-          [(ngModel)]="company.stockExchangeNames"
-          placeholder="Stock Exchanges (seperated by comma)"
-          minlength="2"
-          required>
-        <div [hidden]="!stockExchangeNames.errors?.required" class="invalid-feedback">
-          Stock Exchange Names required
+        <!-- CEO -->
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Chief Executive Officer</label>
+          <input
+            type="text"
+            class="form-control"
+            name="companyCeo"
+            #companyCeo="ngModel"
+            [(ngModel)]="company.ceo"
+            [ngClass]="{'is-invalid': companyCeo.errors && companyCeo.touched}"
+            placeholder="Enter CEO name"
+            minlength="2"
+            required>
+          <div class="invalid-feedback">Minimum 2 characters required</div>
         </div>
-        <div [hidden]="!stockExchangeNames.errors?.minlength" class="invalid-feedback">
-          Must be atleast 2 characters
-        </div>
-      </div>
 
-      <div class="form-group">
-        <input
-          type="text"
-          class="form-control"
-          name="sectorName"
-          #sectorName="ngModel"
-          [ngClass]="{'is-invalid': sectorName.errors && sectorName.touched}"
-          [(ngModel)]="company.sectorName"
-          placeholder="Sector Name"
-          minlength="2"
-          required>
-        <div [hidden]="!sectorName.errors?.required" class="invalid-feedback">
-          Sector name required
+        <!-- Board of Directors -->
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Board of Directors</label>
+          <input
+            type="text"
+            class="form-control"
+            name="boardOfDirectors"
+            #boardOfDirectors="ngModel"
+            [(ngModel)]="company.boardOfDirectors"
+            [ngClass]="{'is-invalid': boardOfDirectors.errors && boardOfDirectors.touched}"
+            placeholder="Enter names separated by comma"
+            minlength="2"
+            required>
+          <div class="invalid-feedback">Minimum 2 characters required</div>
         </div>
-        <div [hidden]="!sectorName.errors?.minlength" class="invalid-feedback">
-          Must be atleast 2 characters
-        </div>
-      </div>
 
-      <div class="form-group">
-        <input
-          type="text"
-          class="form-control"
-          name="description"
-          #description="ngModel"
-          [ngClass]="{'is-invalid': description.errors && description.touched}"
-          [(ngModel)]="company.description"
-          placeholder="Company Description"
-          minlength="2"
-          required>
-        <div [hidden]="!description.errors?.required" class="invalid-feedback">
-          Description for the company required
+        <!-- Stock Exchange Names -->
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Stock Exchange Names</label>
+          <input
+            type="text"
+            class="form-control"
+            name="stockExchangeNames"
+            #stockExchangeNames="ngModel"
+            [(ngModel)]="company.stockExchangeNames"
+            [ngClass]="{'is-invalid': stockExchangeNames.errors && stockExchangeNames.touched}"
+            placeholder="Enter names separated by comma"
+            minlength="2"
+            required>
+          <div class="invalid-feedback">Minimum 2 characters required</div>
         </div>
-        <div [hidden]="!description.errors?.minlength" class="invalid-feedback">
-          Must be atleast 2 characters
-        </div>
-      </div>
 
-      <input type="submit" value="Submit" class="btn btn-primary btn-block">
-    </form>
+        <!-- Sector Name -->
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Sector Name</label>
+          <input
+            type="text"
+            class="form-control"
+            name="sectorName"
+            #sectorName="ngModel"
+            [(ngModel)]="company.sectorName"
+            [ngClass]="{'is-invalid': sectorName.errors && sectorName.touched}"
+            placeholder="Enter sector name"
+            minlength="2"
+            required>
+          <div class="invalid-feedback">Minimum 2 characters required</div>
+        </div>
+
+        <!-- Description -->
+        <div class="col-md-12">
+          <label class="form-label fw-semibold">Company Description</label>
+          <input
+            type="text"
+            class="form-control"
+            name="description"
+            #description="ngModel"
+            [(ngModel)]="company.description"
+            [ngClass]="{'is-invalid': description.errors && description.touched}"
+            placeholder="Enter description"
+            minlength="2"
+            required>
+          <div class="invalid-feedback">Minimum 2 characters required</div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="col-12">
+          <button class="btn btn-primary w-100 py-2">Submit</button>
+        </div>
+
+      </form>
+
+    </div>
   </div>
 </div>
