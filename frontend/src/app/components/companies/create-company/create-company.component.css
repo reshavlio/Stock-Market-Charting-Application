@@ -1,0 +1,16 @@
+.card {
+  border-radius: 10px;
+}
+
+.form-label {
+  font-size: 0.9rem;
+}
+
+input.form-control {
+  padding: 10px;
+}
+
+.btn-primary {
+  font-size: 1rem;
+  font-weight: 600;
+}

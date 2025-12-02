@@ -1,43 +1,50 @@
-<hr>
-<a routerLink="/create-stock-exchange" class="btn btn-primary">Add new Stock Exchange</a>
-<br>
-<br>
+<div class="mb-4 d-flex justify-content-between align-items-center">
+  <h4 class="fw-bold">Stock Exchanges</h4>
+  <a routerLink="/create-stock-exchange" class="btn btn-primary btn-sm">
+    <i class="fa fa-plus-circle"></i> Add New Stock Exchange
+  </a>
+</div>
 
-<table *ngIf="stockExchanges?.length>0; else noStockExchanges" class="table table-striped">
-  <thead class="thead-inverse thead-dark">
-    <tr>
-      <th>Name</th>
-      <th>Description</th>
-      <th>Contact Address</th>
-      <th>Remarks</th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr *ngFor="let stockExchange of stockExchanges">
-      <td>{{ stockExchange.name }}</td>
-      <td>{{ stockExchange.description }}</td>
-      <td>{{ stockExchange.address }}</td>
-      <td>{{ stockExchange.remarks }}</td>
-      <td>
-        <a routerLink="edit-stock-exchange/{{ stockExchange.id }}" class="btn btn-secondary btn-sm">
-          <i class="fa fa-pencil"></i> Edit
-        </a>
-      </td>
-      <td>
-        <button (click)="onDeleteClick(stockExchange.id)" class="btn btn-secondary btn-sm">
-          <i class="fa fa-trash"></i> Delete
-        </button>
-      </td>
-    </tr>
-  </tbody>
-</table>
+<div *ngIf="stockExchanges?.length > 0; else noStockExchanges">
+  <div class="table-responsive shadow-sm rounded">
+    <table class="table table-hover table-bordered mb-0">
+      <thead class="table-dark">
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Contact Address</th>
+        <th>Remarks</th>
+        <th class="text-center">Edit</th>
+        <th class="text-center">Delete</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let stockExchange of stockExchanges">
+        <td>{{ stockExchange.name }}</td>
+        <td>{{ stockExchange.description }}</td>
+        <td>{{ stockExchange.address }}</td>
+        <td>{{ stockExchange.remarks }}</td>
+        <td class="text-center">
+          <a routerLink="edit-stock-exchange/{{ stockExchange.id }}" class="btn btn-outline-secondary btn-sm">
+            <i class="fa fa-pencil"></i>
+          </a>
+        </td>
+        <td class="text-center">
+          <button (click)="onDeleteClick(stockExchange.id)" class="btn btn-outline-danger btn-sm">
+            <i class="fa fa-trash"></i>
+          </button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 
 <ng-template #noStockExchanges>
-  <br>
-  <br>
-  <h5>There are no Stock Exchanges in the system.</h5>
+  <div class="text-center py-5">
+    <h5 class="text-muted">There are no Stock Exchanges in the system.</h5>
+    <a routerLink="/create-stock-exchange" class="btn btn-outline-primary mt-3">
+      Add Your First Stock Exchange
+    </a>
+  </div>
 </ng-template>
-
-

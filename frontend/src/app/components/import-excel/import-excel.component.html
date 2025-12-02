@@ -1,41 +1,67 @@
-<div>
-  <div *ngIf="!isUploaded" class="col-md-8 form-group">
-    <div class="input-group">
-      <div class="input-group-prepend">
-        <span class="input-group-text">Upload</span>
-      </div>
-      <div class="custom-file">
+<div class="container py-3">
+
+  <div *ngIf="!isUploaded" class="card shadow-sm p-3">
+
+    <h5 class="fw-bold mb-3">Upload Stock Data</h5>
+
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Upload Excel / CSV File</label>
+      <div class="input-group">
+        <span class="input-group-text bg-primary text-white fw-bold">Upload</span>
+
         <input
           type="file"
           class="form-control"
           (change)="onUpload($event)"
-          placeholder="Upload file"
           id="excel"
           accept=".csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel">
-        <label class="custom-file-label" for="excel">Choose file</label>
       </div>
-    </div><br><br>
-    <a href="../../../assets/sample_stock_data.xlsx">Click here to download sample excel file.</a>
+    </div>
+
+    <a href="../../../assets/sample_stock_data.xlsx" class="text-primary fw-semibold">
+      ➤ Click here to download sample excel file
+    </a>
+
   </div>
 
-  <div *ngIf="isUploaded" class="card" style="width: 20rem;">
-    <img class="card-img-top" src="../../../assets/stocks.jpg" alt="Card image cap">
-    <div class="card-body">
-      <h5 class="card-title">Summary of Upload</h5>
-      <p class="card-text">Your input stock price data is successfully uploaded.</p>
+  <div *ngIf="isUploaded" class="card shadow-lg mx-auto" style="max-width: 22rem;">
+
+    <img class="card-img-top" src="../../../assets/stocks.jpg" alt="Stock Image">
+
+    <div class="card-body text-center">
+      <h5 class="card-title fw-bold">Upload Successful</h5>
+      <p class="text-muted">Your stock price data has been imported successfully.</p>
     </div>
+
     <ul class="list-group list-group-flush">
-      <li class="list-group-item">Company Code : {{ companyCode }}</li>
-      <li class="list-group-item">Stock Exchange : {{ stockExchangeName }}</li>
-      <li class="list-group-item">No. of Records Imported : {{ numberOfRecords }}</li>
-      <li class="list-group-item">From Date : {{ fromDate }}</li>
-      <li class="list-group-item">To Date : {{ toDate }}</li>
+      <li class="list-group-item">
+        <strong>Company Code:</strong> {{ companyCode }}
+      </li>
+      <li class="list-group-item">
+        <strong>Stock Exchange:</strong> {{ stockExchangeName }}
+      </li>
+      <li class="list-group-item">
+        <strong>Records Imported:</strong> {{ numberOfRecords }}
+      </li>
+      <li class="list-group-item">
+        <strong>From Date:</strong> {{ fromDate }}
+      </li>
+      <li class="list-group-item">
+        <strong>To Date:</strong> {{ toDate }}
+      </li>
     </ul>
-    <div class="card-body">
-      <button (click)="importAgain()" class="card-link">Upload More Data</button>
-      <a routerLink="/stock-prices" class="card-link">Stock Price List</a>
-    </div>
-  </div>
-</div>
 
+    <div class="card-body text-center">
+      <button (click)="importAgain()" class="btn btn-outline-primary me-2">
+        Upload More
+      </button>
+
+      <a routerLink="/stock-prices" class="btn btn-primary">
+        View Stock Prices
+      </a>
+    </div>
+
+  </div>
+
+</div>
 

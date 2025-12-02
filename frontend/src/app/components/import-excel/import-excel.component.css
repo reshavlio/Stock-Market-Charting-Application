@@ -1,0 +1,12 @@
+.card {
+  border-radius: 10px;
+}
+
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
+
+.list-group-item {
+  font-size: 14px;
+}

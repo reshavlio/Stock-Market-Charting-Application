@@ -1,34 +1,52 @@
-<div class="row">
-  <div class="col-md-6 mx-auto">
-    <div class="card">
-      <div class="card-body">
-        <h1 class="text-center pb-4 pt-3">
-          <span class="text-primary">
-            <i class="fa fa-lock"></i> User
-          </span> Login
-        </h1>
-        <form (submit)="onSubmit()">
-          <div class="form-group">
-            <label for="username">Username</label>
-            <input
-              type="username"
-              name="username"
-              class="form-control"
-              [(ngModel)]="username"
-              required>
-          </div>
-          <div class="form-group">
-            <label for="password">Password</label>
-            <input
-              type="password"
-              name="password"
-              class="form-control"
-              [(ngModel)]="password"
-              required>
-          </div>
-          <input type="submit" value="Login" class="btn btn-primary btn-block">
-        </form>
+<div class="container py-5">
+
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+
+      <div class="card shadow-lg border-0">
+        <div class="card-body p-4">
+
+          <h3 class="text-center mb-4 fw-bold">
+            <i class="fa fa-lock text-primary"></i> User Login
+          </h3>
+
+          <form (submit)="onSubmit()">
+
+            <!-- Username -->
+            <div class="mb-3">
+              <label for="username" class="form-label fw-semibold">Username</label>
+              <input
+                type="text"
+                name="username"
+                class="form-control form-control-lg"
+                [(ngModel)]="username"
+                required
+                placeholder="Enter your username">
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+              <label for="password" class="form-label fw-semibold">Password</label>
+              <input
+                type="password"
+                name="password"
+                class="form-control form-control-lg"
+                [(ngModel)]="password"
+                required
+                placeholder="Enter your password">
+            </div>
+
+            <!-- Login Button -->
+            <button type="submit" class="btn btn-primary w-100 btn-lg mt-2">
+              Login
+            </button>
+
+          </form>
+
+        </div>
       </div>
+
     </div>
   </div>
+
 </div>
